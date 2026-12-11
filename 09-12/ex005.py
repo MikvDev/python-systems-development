@@ -1,4 +1,4 @@
-
+import questionary
 vendas = [    
     {"jogo": "Elden Ring", "categoria": "RPG", "quantidade": 5, "preco": 249.90},
     {"jogo": "Minecraft", "categoria": "Sandbox", "quantidade": 12, "preco": 99.90},
