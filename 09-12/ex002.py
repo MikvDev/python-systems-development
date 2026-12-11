@@ -36,3 +36,7 @@ for game in vendas:
         games_180_RPG.append(game)
 
 
+print(rpg_games)
+print(games_below_100)
+print(qtd_games_10)
+print(games_180_RPG)

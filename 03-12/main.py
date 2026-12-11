@@ -24,3 +24,12 @@ df = pd.read_csv("vendas.csv", encoding="utf-8")
 # print(vendas_maiores)
 filtrar = df[(df["produto"] == "Caderno") & (df["quantidade"] >= 5)] 
 print(filtrar)
+
+
+print(df.isna().sum())
+
+
+print(df[df["categoria"].isna()])
+
+df["categoria"] = df["categoria"].fillna("Não informada")
+print(df.isna().sum())
