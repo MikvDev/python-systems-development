@@ -26,21 +26,23 @@ category_name = questionary.select(
     "Selecione qual categoria deseja:",
     choices=categorias
 ).ask()
+if category_name is None:
+    print("Seleção cancelada.")
 
-
-i = 0
-units_of_games_sold = 0
-invoicing = 0
-exist = False
-for item in vendas:
-    if item['categoria'].lower() == category_name.lower():
-        exist = True
-        i+=1
-        print(f"\033[36m{i} - {item['jogo']} | R$ {item['preco']} | {item['categoria']} | quantidade: {item['quantidade']}\033[0m ")
-        units_of_games_sold += item["quantidade"]
-        invoicing += item["faturamento"]
+else:
+    i = 0
+    units_of_games_sold = 0
+    invoicing = 0
+    exist = False
+    for item in vendas:
+        if item['categoria'].lower() == category_name.lower():
+            exist = True
+            i+=1
+            print(f"\033[36m{i} - {item['jogo']} | R$ {item['preco']} | {item['categoria']} | quantidade: {item['quantidade']}\033[0m ")
+            units_of_games_sold += item["quantidade"]
+            invoicing += item["faturamento"]
         
-print("\nUnidades de jogos vendidos nessa categoria:", units_of_games_sold)
-print("Faturamento total desta categoria: R$ ", invoicing)
+    print("\nUnidades de jogos vendidos nessa categoria:", units_of_games_sold)
+    print("Faturamento total desta categoria: R$ ", invoicing)
 
 
